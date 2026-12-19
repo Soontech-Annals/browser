@@ -5,8 +5,8 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
-import { getArchiveSlugInfo, getDictionarySlugInfo } from "@/lib/utils/urls";
 import { siteConfig } from "@/lib/siteConfig";
+import { getArchiveSlugInfo, getDictionarySlugInfo } from "@/lib/utils/urls";
 
 type NotFoundKind = "archive" | "dictionary";
 
@@ -80,7 +80,7 @@ function PendingLookup({ kind, slug }: { kind?: NotFoundKind | null; slug?: stri
 }
 
 function GenericNotFound() {
-  const fallbackHref = "/";
+  const fallbackHref = siteConfig.siteOrigin;
   return (
     <>
       <main className="flex min-h-screen flex-col items-center justify-center gap-4 px-4 py-16 text-center">

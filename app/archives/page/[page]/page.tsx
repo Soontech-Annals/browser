@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 
 export async function generateStaticParams() {
-  if (disablePagination) return [];
+  if (disablePagination) return [{ page: "1" }];
   const archive = await fetchArchiveIndex();
   const pageCount = getArchivePageCount(archive.posts.length, ARCHIVE_PAGE_SIZE);
   return Array.from({ length: Math.max(0, pageCount) }, (_, i) => ({ page: `${i + 1}` }));
@@ -49,7 +49,7 @@ export async function generateStaticParams() {
 
 export default async function ArchivePagedPage({ params }: Params) {
   const pageNumber = Number.parseInt((await params).page, 10);
-  if (!Number.isFinite(pageNumber) || pageNumber < 1) return notFound();
+  if (disablePagination || !Number.isFinite(pageNumber) || pageNumber < 1) return notFound();
   const archive = await fetchArchiveIndex();
   const pageCount = getArchivePageCount(archive.posts.length, ARCHIVE_PAGE_SIZE);
   if (pageNumber > pageCount) return notFound();

@@ -2,9 +2,9 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { stripBasePath } from "@/lib/utils/urls";
 import { prefetchArchiveIndex } from "@/lib/archive";
 import { siteConfig } from "@/lib/siteConfig";
-import { stripBasePath } from "@/lib/utils/urls";
 import { extractFiltersFromSearch } from "@/lib/filtering";
 import { writeArchiveSession } from "@/lib/urlState";
 import {
@@ -192,6 +192,7 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const root = document.documentElement;
     if (!connected) return;
+    const theme = root.dataset.theme;
     root.dataset.embed = "true";
     root.dataset.embedCompact = String(config.appearance.compact);
     root.dataset.embedHideNavigation = String(config.appearance.hideNavigation);
@@ -199,6 +200,7 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
     root.dataset.theme = config.appearance.theme;
     return () => {
       for (const key of ["embed", "embedCompact", "embedHideNavigation", "embedHideFooter", "theme"]) delete root.dataset[key];
+      if (theme) root.dataset.theme = theme;
     };
   }, [connected, config.appearance]);
 

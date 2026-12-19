@@ -3,13 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "tsx scripts/prefetch-previews.ts --if-missing",
     "dev": "next dev",
     "images": "tsx scripts/prefetch-previews.ts",
     "build": "tsx scripts/build-sw.ts && next build",
     "clean": "tsx scripts/clean.ts",
     "start": "next start",
     "lint": "eslint",
-    "test:embed": "node --import tsx --test tests/embed-protocol.test.ts tests/embed-client.test.mjs"
+    "test:embed": "node --import tsx --test tests/embed-protocol.test.ts tests/embed-client.test.mjs",
+    "prebuild": "tsx scripts/prefetch-previews.ts --if-missing",
+    "test:catalog": "node --import tsx --test tests/catalog-search.test.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "file:transformers/huggingface-transformers-3.8.1.tgz",
@@ -18,6 +21,7 @@
     "@univerjs/preset-sheets-core": "^0.25.0",
     "@univerjs/presets": "^0.25.0",
     "js.foresight": "^3.4.0",
+    "lucide-react": "^0.562.0",
     "next": "^16.1.1",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
